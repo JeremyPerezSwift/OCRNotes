@@ -9,10 +9,14 @@ import com.openclassrooms.notes.repository.NotesRepository
 import com.openclassrooms.notes.widget.NoteItemDecoration
 import com.openclassrooms.notes.widget.NotesAdapter
 import kotlinx.coroutines.launch
+import androidx.activity.viewModels
+import com.openclassrooms.notes.ui.notes.NotesViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
 /**
  * The main activity for the app.
  */
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     /**
@@ -22,7 +26,7 @@ class MainActivity : AppCompatActivity() {
 
     private val notesAdapter = NotesAdapter(emptyList())
 
-    private val notesRepository = NotesRepository()
+    private val viewModel: NotesViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,9 +42,17 @@ class MainActivity : AppCompatActivity() {
     /**
      * Collects notes from the repository and updates the adapter.
      */
+//    private fun collectNotes() {
+//        lifecycleScope.launch {
+//            notesRepository.notes.collect {
+//                notesAdapter.updateNotes(it)
+//            }
+//        }
+//    }
+
     private fun collectNotes() {
         lifecycleScope.launch {
-            notesRepository.notes.collect {
+            viewModel.notes.collect {
                 notesAdapter.updateNotes(it)
             }
         }

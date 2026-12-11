@@ -5,16 +5,15 @@ import com.openclassrooms.notes.service.LocalNotesApiService
 import com.openclassrooms.notes.service.NotesApiService
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import javax.inject.Inject
 
 /**
  * Repository class for the notes.
  */
-class NotesRepository {
+class NotesRepository @Inject constructor(
+    private val notesApiService: NotesApiService
+) {
 
-    /**
-     * The API service for interacting with notes.
-     */
-    private val notesApiService: NotesApiService = LocalNotesApiService()
 
     /**
      * A flow that emits a list of all notes.
